@@ -1,0 +1,364 @@
+/* Completely rewrote CSS for sidebar layout matching Facebook Marketplace */
+.marketplace-container {
+  display: flex;
+  min-height: 100vh;
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  background-color: #f0f2f5;
+  margin: 0;
+  padding: 0;
+  overflow-x: hidden;
+}
+
+/* Left Sidebar */
+.marketplace-sidebar {
+  width: 360px;
+  background-color: #ffffff;
+  border-right: 1px solid #dadde1;
+  padding: 10px;
+  position: fixed;
+  height: 100vh;
+  overflow-y: auto;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+}
+
+.marketplace-title {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.marketplace-title h1 {
+  font-size: 24px;
+  font-weight: bold;
+  color: #1c1e21;
+  margin: 0;
+}
+
+.settings-btn {
+  background-color: #e4e6ea;
+  border: none;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 16px;
+  transition: background-color 0.2s;
+}
+
+.settings-btn:hover {
+  background-color: #d8dadf;
+}
+
+.search-container {
+  margin-bottom: 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.search-icon {
+  height: 40px;
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #dddfe2;
+  border-radius: 20px;
+  font-size: 15px;
+  background-color: #f0f2f5;
+  outline: none;
+  transition: border-color 0.2s;
+  box-sizing: border-box;
+}
+
+.search-input:focus {
+  border-color: #1877f2;
+  background-color: #ffffff;
+}
+
+.search-input::placeholder {
+  color: #65676b;
+}
+
+/* Navigation */
+.marketplace-nav {
+  margin-bottom: 20px;
+}
+
+.nav-item {
+  display: flex;
+  align-items: center;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  margin-bottom: 4px;
+  position: relative;
+}
+
+.nav-item:hover {
+  background-color: #f0f2f5;
+}
+
+.nav-item.active {
+  background-color: #e7f3ff;
+  color: #1877f2;
+  font-weight: 600;
+}
+
+.nav-icon {
+  margin-right: 12px;
+  font-size: 20px;
+  width: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.nav-item span:nth-child(2) {
+  flex: 1;
+  font-size: 15px;
+}
+
+.expand-arrow {
+  color: #65676b;
+  font-size: 16px;
+  margin-left: auto;
+}
+
+.expandable:hover .expand-arrow {
+  color: #1c1e21;
+}
+
+/* Create Listing Button */
+.create-listing-btn {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  color: #1877f2;
+  font-weight: 600;
+  transition: background-color 0.2s;
+}
+
+.create-listing-btn:hover {
+  background-color: #f0f2f5;
+}
+
+.plus-icon {
+  margin-right: 8px;
+  font-size: 18px;
+  font-weight: bold;
+}
+
+/* Main Content Area */
+.marketplace-main {
+  margin-left: 360px;
+  padding: 20px;
+  flex: 1;
+}
+
+.content-header {
+  margin-bottom: 20px;
+}
+
+.content-header h2 {
+  font-size: 20px;
+  font-weight: 600;
+  color: #1c1e21;
+  margin: 0;
+}
+
+/* Products Grid */
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 16px;
+}
+
+.product-card {
+  background-color: #ffffff;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 1px 2px rgba(0, 0, 0, 0.1);
+  transition: box-shadow 0.2s;
+  cursor: pointer;
+}
+
+.product-card:hover {
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+.product-card img {
+  width: 100%;
+  height: 200px;
+  object-fit: cover;
+}
+
+.product-info {
+  padding: 12px;
+}
+
+.product-price {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1c1e21;
+  margin-bottom: 4px;
+}
+
+.product-title {
+  font-size: 14px;
+  color: #1c1e21;
+  margin-bottom: 4px;
+  line-height: 1.3;
+}
+
+.product-location {
+  font-size: 12px;
+  color: #65676b;
+}
+.loading-container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 60vh;
+  width: 70vw;
+}
+.loading-container img {
+  width: 90px;
+  height: 90px;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  /* Modified sidebar to show only icons on mobile */
+  .marketplace-sidebar {
+    width: 60px;
+    position: fixed;
+    height: 100vh;
+    padding: 10px 5px;
+  }
+
+  /* Hide text labels on mobile, keep only icons */
+  .marketplace-title h1,
+  .nav-item span:nth-child(2),
+  .expand-arrow,
+  .create-listing-btn span:not(.plus-icon) {
+    display: none;
+  }
+
+  /* Center icons in mobile sidebar */
+  .nav-item {
+    justify-content: center;
+    padding: 12px 8px;
+  }
+
+  .nav-icon {
+    margin-right: 0;
+  }
+
+  /* Adjust main content margin for narrow sidebar */
+  .marketplace-main {
+    margin-left: 60px;
+  }
+
+  /* Hide search bar from sidebar on mobile */
+  .marketplace-sidebar .search-container {
+    display: none;
+  }
+
+  /* Add search bar to main content header on mobile */
+  .content-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .content-header h2 {
+    margin: 0;
+    flex-shrink: 0;
+  }
+
+  /* Create mobile search bar in header */
+  .content-header .mobile-search {
+    display: flex;
+    flex: 1;
+    max-width: 300px;
+  }
+
+  .content-header .mobile-search .search-input {
+    width: 100%;
+    padding: 8px 12px;
+    border: 1px solid #dddfe2;
+    border-radius: 20px;
+    font-size: 14px;
+    background-color: #f0f2f5;
+    outline: none;
+    transition: border-color 0.2s;
+    box-sizing: border-box;
+  }
+
+  .content-header .mobile-search .search-input:focus {
+    border-color: #1877f2;
+    background-color: #ffffff;
+  }
+
+  /* Center create listing button icon */
+  .create-listing-btn {
+    justify-content: center;
+    padding: 12px 8px;
+  }
+
+  .plus-icon {
+    margin-right: 0;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 12px;
+  }
+}
+
+@media (max-width: 480px) {
+  /* Keep mobile sidebar narrow on small screens */
+  .marketplace-sidebar {
+    width: 60px;
+    padding: 10px 5px;
+  }
+
+  .marketplace-main {
+    margin-left: 60px;
+    padding: 16px;
+  }
+
+  /* Stack header elements on very small screens */
+  .content-header {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .content-header .mobile-search {
+    max-width: none;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 8px;
+  }
+
+  .product-card img {
+    height: 150px;
+  }
+}
